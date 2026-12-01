@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ПР 1: інтерактивний компонент Audio Track Card — семантична верстка, токени, доступність.">
+  <title>ПР 1 — Audio Track Card</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <h1 class="stage__title">Audio Track Card</h1>
+    <p class="stage__hint">Спробуйте <kbd>Tab</kbd>, <kbd>Enter</kbd>/<kbd>Space</kbd> і змініть ширину вікна.</p>
+
+    <article class="track" aria-labelledby="track-title" data-state="paused">
+      <svg class="track__cover" viewBox="0 0 96 96" role="img" aria-label="Обкладинка альбому Nova Tide">
+        <rect width="96" height="96" rx="12" fill="#2A3158"/>
+        <circle cx="48" cy="48" r="30" fill="none" stroke="#8FA8FF" stroke-width="4"/>
+        <circle cx="48" cy="48" r="8" fill="#8FA8FF"/>
+        <path d="M48 18a30 30 0 0 1 26 15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="track__body">
+        <div class="track__meta">
+          <h2 class="track__title" id="track-title">Туман у горах</h2>
+          <p class="track__artist">Nova Tide</p>
+        </div>
+
+        <div class="track__timeline">
+          <button class="track__btn" type="button" aria-label="Відтворити" aria-pressed="false" data-action="toggle">
+            <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <label class="track__seek">
+            <span class="visually-hidden">Позиція в треку</span>
+            <input class="track__range" type="range" min="0" max="214" value="0" step="1">
+          </label>
+          <p class="track__time">
+            <time class="track__now" datetime="PT0M0S">0:00</time>
+            <span aria-hidden="true">/</span>
+            <time class="track__total" datetime="PT3M34S">3:34</time>
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

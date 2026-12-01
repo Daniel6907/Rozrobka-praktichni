@@ -1,0 +1,59 @@
+/* ПР 1 — Audio Track Card. Токени = ті самі значення, що й у Figma (Variables / Local Styles). */
+:root {
+  /* 4 кольори */
+  --bg: #0F1220;        /* Background */
+  --surface: #181C2E;   /* Surface */
+  --text: #F2F4FA;      /* Text */
+  --accent: #8FA8FF;    /* Accent */
+  /* допоміжні */
+  --text-muted: #B4BCD6;
+  --on-accent: #0F1220;
+  --track-line: #3A4270;
+  --focus: #FFD166;
+  /* 2 текстові стилі */
+  --title-size: 1.125rem;  --title-weight: 700;  --title-lh: 1.3;
+  --body-size: 0.9375rem;  --body-weight: 400;   --body-lh: 1.5;
+  /* відступи (як gap/padding в Auto Layout) */
+  --gap: 16px;
+  --pad: 16px;
+  --radius: 16px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--body-weight) var(--body-size)/var(--body-lh) var(--font); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.stage { max-width: 720px; margin: 0 auto; padding: 48px 16px; display: flex; flex-direction: column; gap: 12px; }
+.stage__title { margin: 0; font-size: 1.5rem; }
+.stage__hint { margin: 0 0 12px; color: var(--text-muted); }
+kbd { padding: 1px 6px; border: 1px solid var(--track-line); border-radius: 4px; background: var(--surface); }
+
+/* Компонент: гумовий (width: 100% контейнера), Flexbox як Auto Layout */
+.track { display: flex; align-items: center; gap: var(--gap); width: 100%; padding: var(--pad); background: var(--surface); border: 1px solid var(--track-line); border-radius: var(--radius); transition: border-color .2s, box-shadow .2s; }
+.track:hover { border-color: var(--accent); }
+.track[data-state="playing"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(143,168,255,.25); }  /* стан 2 */
+
+.track__cover { flex: 0 0 auto; width: 72px; height: 72px; }
+.track__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.track__title { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); line-height: var(--title-lh); overflow-wrap: anywhere; }
+.track__artist { margin: 0; color: var(--text-muted); }
+
+.track__timeline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.track__seek { flex: 1 1 120px; min-width: 0; display: block; }
+.track__time { margin: 0; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
+
+.track__btn { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); cursor: pointer; transition: transform .15s, filter .15s; }
+.track__btn:hover { filter: brightness(1.12); transform: scale(1.06); }
+.icon { width: 22px; height: 22px; fill: currentColor; }
+.icon--pause { display: none; }
+.track[data-state="playing"] .icon--play { display: none; }
+.track[data-state="playing"] .icon--pause { display: block; }
+
+.track__range { width: 100%; height: 24px; margin: 0; accent-color: var(--accent); background: transparent; cursor: pointer; }
+
+/* Чіткий фокус клавіатури */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+@media (max-width: 420px) { .track { flex-direction: column; align-items: stretch; } .track__cover { align-self: center; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
