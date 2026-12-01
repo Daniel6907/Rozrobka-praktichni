@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Медіатека — Nova Tide</title>
+  <meta name="description" content="ПР 6: стани екрана (loading, content, empty, error) і дизайн-система на трирівневих токенах.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="tests.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#library">Nova Tide <span class="badge">Screen States</span></a>
+      <nav aria-label="Основна навігація">
+        <ul class="nav">
+          <li><a href="#library">Медіатека</a></li>
+          <li><a href="#uikit">UI-Kit</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn--secondary" type="button" data-theme-toggle aria-pressed="false">Темна тема</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1 class="visually-hidden">Nova Tide: медіатека та дизайн-система</h1>
+
+    <!-- ================= Екран 1: Медіатека (Screen States) ================= -->
+    <section class="view" id="library" aria-labelledby="library-title">
+      <h2 id="library-title" tabindex="-1">Медіатека альбому</h2>
+      <p class="lead">Екран із даними, які приходять асинхронно. Він завжди перебуває в одному з чотирьох станів: завантаження, дані, порожньо, помилка.</p>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="filter">Пошук за назвою</label>
+          <input class="input" id="filter" type="search" autocomplete="off" placeholder="Наприклад: туман">
+        </div>
+        <button class="btn btn--primary" type="button" data-action="refresh">Оновити</button>
+        <span class="counter" data-counter></span>
+      </div>
+
+      <div class="devpanel" role="group" aria-labelledby="dev-title">
+        <p class="devpanel__title" id="dev-title">Панель тестування станів</p>
+        <div class="devpanel__row">
+          <button class="btn btn--secondary btn--toggle btn--sm" type="button" data-set-state="content" aria-pressed="false">Дані</button>
+          <button class="btn btn--secondary btn--toggle btn--sm" type="button" data-set-state="loading" aria-pressed="true">Завантаження</button>
+          <button class="btn btn--secondary btn--toggle btn--sm" type="button" data-set-state="empty" aria-pressed="false">Порожній</button>
+          <button class="btn btn--secondary btn--toggle btn--sm" type="button" data-set-state="error" aria-pressed="false">Помилка</button>
+        </div>
+        <p class="devpanel__hint">«Завантаження» утримує скелетон для огляду. «Оновити» та «Повторити спробу» запускають імітацію запиту на 1,8 с.</p>
+      </div>
+
+      <p class="visually-hidden" role="status" data-status></p>
+
+      <div data-state="loading" class="state" aria-busy="true">
+        <ul class="cards" aria-hidden="true">
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+          <li class="card card--skeleton"><span class="skeleton skeleton--thumb"></span><div class="card__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line-short"></span></div></li>
+        </ul>
+      </div>
+
+      <div data-state="content" class="state is-hidden">
+        <h3 class="visually-hidden" tabindex="-1" data-focus-target>Список треків</h3>
+        <ul class="cards" data-list></ul>
+      </div>
+
+      <div data-state="empty" class="state empty is-hidden">
+        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 28a6 6 0 0 1 6-6h18l8 9h34a6 6 0 0 1 6 6v33a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z"/>
+          <path d="M38 62h20"/>
+        </svg>
+        <h3 tabindex="-1" data-focus-target data-empty-title>Тут поки порожньо</h3>
+        <p data-empty-text></p>
+        <button class="btn btn--primary" type="button" data-action="restore">Скинути фільтр і відновити список</button>
+      </div>
+
+      <div data-state="error" class="state alert-error is-hidden" role="alert">
+        <h3 tabindex="-1" data-focus-target>Не вдалося завантажити медіатеку</h3>
+        <p><code>ERR_NETWORK_503</code>: сервер тимчасово недоступний (імітація). Перевірте з'єднання та спробуйте ще раз.</p>
+        <button class="btn btn--danger" type="button" data-action="retry">Повторити спробу</button>
+      </div>
+
+      <section class="comments" aria-labelledby="comments-title">
+        <h3 id="comments-title">Коментарі до альбому</h3>
+        <form class="form" id="comment-form" novalidate>
+          <div class="field">
+            <label for="comment-text">Ваш коментар</label>
+            <textarea class="input input--area" id="comment-text" name="comment" rows="3" aria-describedby="comment-hint comment-error"></textarea>
+            <span class="field__hint" id="comment-hint">До 500 символів</span>
+            <span class="field__error" id="comment-error"></span>
+          </div>
+          <button class="btn btn--primary" type="submit">Надіслати</button>
+        </form>
+        <p class="comments__empty" data-comments-empty>Коментарів ще немає. Напишіть перший.</p>
+        <ul class="comments__list" data-comments></ul>
+      </section>
+
+      <template id="comment-tpl">
+        <li class="card"><p class="comment__text" data-text></p></li>
+      </template>
+
+      <template id="card-tpl">
+        <li class="card">
+          <span class="card__thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.7l8-1.6v6.2A3.5 3.5 0 1 0 21 15.5V3z"/></svg>
+          </span>
+          <div class="card__body">
+            <h4 class="card__title" data-title></h4>
+            <p class="card__meta"><span data-genre></span> · <time data-duration datetime="PT0S"></time></p>
+          </div>
+          <button class="btn btn--danger btn--sm" type="button" data-action="delete">Видалити</button>
+        </li>
+      </template>
+    </section>
+
+    <!-- ================= Екран 2: UI-Kit / Дизайн-система ================= -->
+    <section class="view is-hidden" id="uikit" aria-labelledby="uikit-title">
+      <h2 id="uikit-title" tabindex="-1">UI-Kit / Дизайн-система</h2>
+      <p class="lead">Усі компоненти стилізовані лише токенами. Перемикач теми у шапці змінює семантичні токени, а класи компонентів не змінюються.</p>
+
+      <div class="kit-section">
+        <h3>Токени: від примітива до компонента</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Приклад ланцюжка для кольору основної кнопки</caption>
+            <thead><tr><th scope="col">Рівень</th><th scope="col">Токен</th><th scope="col">Роль</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. Primitive</th><td><code>--blue-600: #2563EB</code></td><td>Сире значення палітри</td></tr>
+              <tr><th scope="row">2. Semantic</th><td><code>--color-primary: var(--blue-600)</code></td><td>Роль «основний акцент». У темній темі вказує на <code>--blue-400</code></td></tr>
+              <tr><th scope="row">3. Component</th><td><code>--btn-primary-bg: var(--color-primary)</code></td><td>Фон кнопки Primary</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="swatches" aria-label="Семантичні кольори">
+          <li><span class="swatch swatch--bg"></span><code>--color-bg</code></li>
+          <li><span class="swatch swatch--surface"></span><code>--color-surface</code></li>
+          <li><span class="swatch swatch--text"></span><code>--color-text</code></li>
+          <li><span class="swatch swatch--muted"></span><code>--color-text-muted</code></li>
+          <li><span class="swatch swatch--border"></span><code>--color-border-strong</code></li>
+          <li><span class="swatch swatch--primary"></span><code>--color-primary</code></li>
+          <li><span class="swatch swatch--danger"></span><code>--color-danger</code></li>
+          <li><span class="swatch swatch--success"></span><code>--color-success</code></li>
+        </ul>
+        <div><button class="btn btn--secondary" type="button" data-theme-toggle aria-pressed="false">Темна тема</button></div>
+      </div>
+
+      <div class="kit-section">
+        <h3>Кнопки</h3>
+        <h4 class="kit-row-title">Primary</h4>
+        <div class="kit-grid">
+          <figure class="kit-cell"><button class="btn btn--primary" type="button">Зберегти</button><figcaption>Default</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--primary is-hover" type="button">Зберегти</button><figcaption>Hover</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--primary is-focus" type="button">Зберегти</button><figcaption>Focus</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--primary" type="button" disabled>Зберегти</button><figcaption>Disabled</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--primary is-error" type="button">Зберегти</button><figcaption>Error</figcaption></figure>
+        </div>
+        <h4 class="kit-row-title">Secondary</h4>
+        <div class="kit-grid">
+          <figure class="kit-cell"><button class="btn btn--secondary" type="button">Скасувати</button><figcaption>Default</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--secondary is-hover" type="button">Скасувати</button><figcaption>Hover</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--secondary is-focus" type="button">Скасувати</button><figcaption>Focus</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--secondary" type="button" disabled>Скасувати</button><figcaption>Disabled</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--secondary is-error" type="button">Скасувати</button><figcaption>Error</figcaption></figure>
+        </div>
+        <h4 class="kit-row-title">Danger</h4>
+        <div class="kit-grid">
+          <figure class="kit-cell"><button class="btn btn--danger" type="button">Видалити</button><figcaption>Default</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--danger is-hover" type="button">Видалити</button><figcaption>Hover</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--danger is-focus" type="button">Видалити</button><figcaption>Focus</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--danger" type="button" disabled>Видалити</button><figcaption>Disabled</figcaption></figure>
+          <figure class="kit-cell"><button class="btn btn--danger is-error" type="button">Видалити</button><figcaption>Error</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="kit-section">
+        <h3>Текстові поля</h3>
+        <div class="kit-grid">
+          <figure class="kit-cell">
+            <div class="field"><label for="kit-in-default">Назва треку</label><input class="input" id="kit-in-default" type="text" value="Нічний автобус"></div>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="kit-cell">
+            <div class="field"><label for="kit-in-hover">Назва треку</label><input class="input is-hover" id="kit-in-hover" type="text" value="Нічний автобус"></div>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="kit-cell">
+            <div class="field"><label for="kit-in-focus">Назва треку</label><input class="input is-focus" id="kit-in-focus" type="text" value="Нічний автобус"></div>
+            <figcaption>Focus</figcaption>
+          </figure>
+          <figure class="kit-cell">
+            <div class="field"><label for="kit-in-disabled">Назва треку</label><input class="input" id="kit-in-disabled" type="text" value="Нічний автобус" disabled></div>
+            <figcaption>Disabled</figcaption>
+          </figure>
+          <figure class="kit-cell">
+            <div class="field">
+              <label for="kit-in-error">Назва треку</label>
+              <input class="input" id="kit-in-error" type="text" value="" aria-invalid="true" aria-describedby="kit-in-error-msg">
+              <span class="field__error" id="kit-in-error-msg">Вкажіть назву треку</span>
+            </div>
+            <figcaption>Error</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="kit-section">
+        <h3>Картка контенту</h3>
+        <div class="kit-grid">
+          <figure class="kit-cell"><a class="card card--link" href="#uikit"><span class="card__title">Смарагдові хвилі</span><span class="card__meta">Ambient · 04:05</span></a><figcaption>Default</figcaption></figure>
+          <figure class="kit-cell"><a class="card card--link is-hover" href="#uikit"><span class="card__title">Смарагдові хвилі</span><span class="card__meta">Ambient · 04:05</span></a><figcaption>Hover</figcaption></figure>
+          <figure class="kit-cell"><a class="card card--link is-focus" href="#uikit"><span class="card__title">Смарагдові хвилі</span><span class="card__meta">Ambient · 04:05</span></a><figcaption>Focus</figcaption></figure>
+          <figure class="kit-cell"><div class="card is-disabled"><span class="card__title">Смарагдові хвилі</span><span class="card__meta">Недоступно</span></div><figcaption>Disabled</figcaption></figure>
+          <figure class="kit-cell"><div class="card is-error"><span class="card__title">Смарагдові хвилі</span><span class="card__meta">Не вдалося завантажити</span></div><figcaption>Error</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">ПР 6 · Vanilla JS, без бібліотек · Музика і виконавець вигадані</div>
+  </footer>
+</body>
+</html>
