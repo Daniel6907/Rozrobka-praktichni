@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — Nova Tide (MPA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../app.js" defer></script>
+</head>
+<body data-mode="mpa" data-assets="../assets/">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Nova Tide — на головну">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="23" fill="#153238" stroke="#5FD1C4" stroke-width="2"/>
+        <path d="M6 26c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#5FD1C4" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="13" r="4" fill="#EAF4F3"/>
+      </svg>
+      <span>Nova Tide</span>
+    </a>
+    <span class="mode-badge" title="Архітектура поточної версії">MPA</span>
+
+    <nav class="nav" aria-label="Основна навігація">
+        <a href="index.html" aria-current="page">Каталог</a>
+        <a href="details.html">Про проєкт</a>
+        <a href="feedback.html">Зворотний зв’язок</a>
+    </nav>
+
+    <!-- State Monitor: статична частина, що має пережити навігацію -->
+    <div class="monitor" role="group" aria-label="Індикатор стану сторінки">
+      <p class="monitor__timer">Сесія <span class="monitor__time" role="timer" data-session-timer>00:00</span></p>
+      <audio controls preload="none" data-main-audio>
+        <source src="../assets/track-01.ogg" type="audio/ogg">
+        <source src="../assets/track-01.mp3" type="audio/mpeg">
+        <p>Ваш браузер не підтримує елемент audio.</p>
+      </audio>
+      <p class="monitor__now" data-now-playing>Світанок над Прутом</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="visually-hidden">Смарагдові хвилі — Nova Tide</h1>
+    <section class="view" id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" tabindex="-1">Каталог треків</h2>
+      <p class="lead">Натисніть на назву треку, щоб запустити його у плеєрі зверху. Потім перейдіть в інший розділ і перевірте, чи не обірвалось відтворення.</p>
+      <div class="catalog">
+        <figure class="cover">
+          <picture>
+            <source type="image/webp" srcset="../assets/cover-400.webp 400w, ../assets/cover-800.webp 800w, ../assets/cover-1200.webp 1200w" sizes="(max-width: 800px) 90vw, 320px">
+            <img src="../assets/cover-800.jpg" width="800" height="800" loading="lazy" decoding="async"
+                 alt="Обкладинка альбому «Смарагдові хвилі»: світлий диск над концентричними колами та звуковою хвилею на смарагдовому тлі">
+          </picture>
+          <figcaption>Обкладинка альбому «Смарагдові хвилі»</figcaption>
+        </figure>
+        <div class="card table-wrap">
+          <table>
+            <caption class="visually-hidden">Трек-лист альбому «Смарагдові хвилі»</caption>
+            <thead>
+              <tr><th scope="col">№</th><th scope="col">Назва</th><th scope="col" class="time">Час</th></tr>
+            </thead>
+            <tbody>
+              <tr data-track="1">
+                <td class="num">1</td>
+                <td><button type="button" class="track-btn" data-track="1" aria-label="Відтворити «Світанок над Прутом»"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>Світанок над Прутом</button></td>
+                <td class="time"><time datetime="PT14S">0:14</time></td>
+              </tr>
+              <tr data-track="2">
+                <td class="num">2</td>
+                <td><button type="button" class="track-btn" data-track="2" aria-label="Відтворити «Смарагдові хвилі»"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>Смарагдові хвилі</button></td>
+                <td class="time"><time datetime="PT12S">0:12</time></td>
+              </tr>
+              <tr data-track="3">
+                <td class="num">3</td>
+                <td><button type="button" class="track-btn" data-track="3" aria-label="Відтворити «Нічний автобус»"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>Нічний автобус</button></td>
+                <td class="time"><time datetime="PT16S">0:16</time></td>
+              </tr>
+              <tr data-track="4">
+                <td class="num">4</td>
+                <td><button type="button" class="track-btn" data-track="4" aria-label="Відтворити «Туман у горах»"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>Туман у горах</button></td>
+                <td class="time"><time datetime="PT17S">0:17</time></td>
+              </tr>
+              <tr data-track="5">
+                <td class="num">5</td>
+                <td><button type="button" class="track-btn" data-track="5" aria-label="Відтворити «Повернення»"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>Повернення</button></td>
+                <td class="time"><time datetime="PT11S">0:11</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ПР 5 · MPA-демо: кожен перехід — новий HTTP-запит, таймер і плеєр скидаються. <a href="../index.html">SPA-версія</a></p>
+  </footer>
+
+</body>
+</html>
