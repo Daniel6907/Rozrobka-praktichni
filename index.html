@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ПР 2: адаптивна форма додавання медіаконтенту (Upload / Post Creator) на CSS Flexbox з нативною HTML5-валідацією.">
+  <title>ПР 2 — Upload / Post Creator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page__head">
+      <h1>Додати трек</h1>
+      <p>Заповніть форму. Поля з зірочкою обов'язкові.</p>
+    </header>
+
+    <div class="layout">
+      <form class="form" action="#" method="post" id="post-form">
+        <div class="field">
+          <label for="title">Назва <span class="req" aria-hidden="true">*</span></label>
+          <input id="title" name="title" type="text" required minlength="3" maxlength="60" autocomplete="off" placeholder="Наприклад, Туман у горах" aria-describedby="title-hint">
+          <p class="hint" id="title-hint">Від 3 до 60 символів.</p>
+        </div>
+
+        <div class="field">
+          <label for="desc">Опис</label>
+          <textarea id="desc" name="desc" rows="4" maxlength="300" aria-describedby="desc-hint" placeholder="Коротко про трек"></textarea>
+          <p class="hint" id="desc-hint">До 300 символів.</p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="category">Категорія <span class="req" aria-hidden="true">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option>Електроніка</option>
+              <option>Ембієнт</option>
+              <option>Інді-рок</option>
+              <option>Подкаст</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contact">Email для зв'язку <span class="req" aria-hidden="true">*</span></label>
+            <input id="contact" name="contact" type="email" required autocomplete="email" placeholder="name@example.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="file">Обкладинка (зображення) <span class="req" aria-hidden="true">*</span></label>
+          <input id="file" name="file" type="file" accept="image/*" required aria-describedby="file-hint">
+          <p class="hint" id="file-hint">JPG, PNG або WebP.</p>
+        </div>
+
+        <div class="switch">
+          <input id="private" name="private" type="checkbox" role="switch">
+          <label for="private">Приватний доступ (бачу лише я)</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--ghost" type="reset">Скинути</button>
+          <button class="btn" type="submit">Опублікувати</button>
+        </div>
+        <p class="status" role="status" id="status"></p>
+      </form>
+
+      <aside class="preview" aria-label="Попередній перегляд">
+        <figure class="card">
+          <svg class="card__img" id="preview-svg" viewBox="0 0 320 200" role="img" aria-label="Заглушка обкладинки">
+            <rect width="320" height="200" fill="#2A3158"/>
+            <circle cx="160" cy="100" r="46" fill="none" stroke="#8FA8FF" stroke-width="6"/>
+            <circle cx="160" cy="100" r="12" fill="#8FA8FF"/>
+          </svg>
+          <img class="card__img" id="preview-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Обкладинка, яку ви обрали" hidden>
+          <figcaption class="card__cap">
+            <strong id="preview-title">Назва треку</strong>
+            <span id="preview-meta">Категорія · Публічний</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
